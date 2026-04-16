@@ -1,29 +1,14 @@
-"""
-Projekt 2: Högt/lågt-spel med highscore
-Ett spel där användaren gissar ett slumpmässigt tal.
-Highscore sparas i JSON-format.
-"""
 
 import random
 import json
 
-# === FILHANTERING ===
 
 def ladda_highscore(filnamn="highscore.json"):
-    """
-Laddar highscore-listan från en JSON-fil.
-    
-Parametrar:
-    filnamn (str): Namnet på filen att läsa från
-    
-    Returnerar:
-        list: En lista med dictionaries, varje dictionary har nycklarna "namn" och "gissningar"
-              Returnerar tom lista om filen inte finns.
-    """
-    # TODO: Implementera funktionen
-    # Tips: Använd try/except för FileNotFoundError
-    # Tips: json.load() för att läsa
-    pass
+    try:
+        with open(filnamn, 'r', encoding='utf-8-sig') as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
 
 
 def spara_highscore(highscore_lista, filnamn="highscore.json"):
@@ -34,67 +19,81 @@ def spara_highscore(highscore_lista, filnamn="highscore.json"):
         highscore_lista (list): Listan som ska sparas
         filnamn (str): Namnet på filen att skriva till
     """
-    # TODO: Implementera funktionen
-    # Tips: Använd json.dump() med indent=4 och ensure_ascii=False
-    pass
+    with open(filnamn, 'w', encoding='utf-8') as f:
+        json.dump(highscore_lista, f, indent=4, ensure_ascii=False)
 
 
 # === SPELMECKANIK ===
 
 def spela_omgang():
-    """
-    Spelar en omgång av Högt/lågt.
+    hemlighallat_tal = random.randint(1, 100)
+    gissningar = 0
     
-    Returnerar:
-        int: Antalet gissningar som behövdes för att gissa rätt
-    """
-    # TODO: Implementera funktionen
-    # 1. Välj ett slumpmässigt tal mellan 1 och 100 med random.randint()
-    # 2. Skapa en variabel för antal gissningar (börja på 0)
-    # 3. Skapa en while-loop som fortsätter tills spelaren gissar rätt
-    # 4. Inuti loopen: fråga efter gissning, öka räknaren, ge feedback (högt/lågt/rätt)
-    # 5. När spelaren gissar rätt: returnera antalet gissningar
-    pass
+    print("\n--- Högt/Lågt-spel ---")
+    print("Jag tänker på ett tal mellan 1 och 100. Kan du gissa vilket?")
+    
+    while True:
+        try:
+            gissning = int(input("Din gissning: "))
+            gissningar += 1
+            
+            if gissning < hemlighallat_tal:
+                print("För lågt! Försök igen.")
+            elif gissning > hemlighallat_tal:
+                print("För högt! Försök igen.")
+            else:
+                print(f"Rätt! Du behövde {gissningar} gissningar.")
+                return gissningar
+        except ValueError:
+            print("Ange ett giltigt tal!")
 
 
 # === HIGHSCORE-VISNING ===
 
 def visa_highscore(highscore_lista):
-    """
-    Visar highscore-listan sorterad med bästa spelaren först.
+    if not highscore_lista:
+        print("\nIngen highscore än. Spela en omgång för att komma med!")
+        return
     
-    Parametrar:
-        highscore_lista (list): Listan som ska visas
-    """
-    # TODO: Implementera funktionen
-    # Tips: Kontrollera om listan är tom först
-    # Tips: Sortera med sorted() och key=lambda x: x["gissningar"]
-    # Tips: Använd enumerate() för att numrera spelarna från 1
-    pass
-
+    print("\n--- HÖGSKÅPAN ---")
+    sorterad = sorted(highscore_lista, key=lambda x: x["gissningar"])
+    
+    for plats, spelare in enumerate(sorterad, 1):
+        print(f"{plats}. {spelare['namn']}: {spelare['gissningar']} gissningar")
 
 # === HUVUDPROGRAM ===
 
 def huvudprogram():
-    """
-    Huvudprogrammet som styr menyn och programflödet.
-    """
-    # TODO: Implementera huvudprogrammet
-    # 1. Ladda highscore med ladda_highscore()
-    # 2. Skapa en while-loop som visar menyn
-    # 3. Menyn ska ha alternativen:
-    #    1. Spela ny omgång
-    #    2. Visa highscore
-    #    3. Avsluta
-    # 4. Vid val 1:
-    #    - Anropa spela_omgang() för att få antalet gissningar
-    #    - Fråga efter spelarens namn
-    #    - Skapa en dictionary {"namn": namn, "gissningar": antal}
-    #    - Lägg till i highscore-listan
-    #    - Spara med spara_highscore()
-    # 5. Vid val 2: anropa visa_highscore()
-    # 6. Vid val 3: avsluta loopen
-    pass
+    
+    highscore_lista = ladda_highscore()
+    
+    while True:
+        print("\n=== HÖGT/LÅGT-SPEL ===")
+        print("1. Spela ny omgång")
+        print("2. Visa highscore")
+        print("3. Avsluta")
+        
+        val = input("Välj (1-3): ").strip()
+        
+        if val == "1":
+            gissningar = spela_omgang()
+            namn = input("Vad heter du? ")
+            
+            highscore_lista.append({
+                "namn": namn,
+                "gissningar": gissningar
+            })
+            spara_highscore(highscore_lista)
+            print(f"Grattis {namn}! Du är sparad i highscore.")
+            
+        elif val == "2":
+            visa_highscore(highscore_lista)
+            
+        elif val == "3":
+            print("\nTack för att du spelade! Hej då!")
+            break
+        else:
+            print("Ogiltig val. Försök igen.")
 
 
 # Starta programmet om filen körs direkt

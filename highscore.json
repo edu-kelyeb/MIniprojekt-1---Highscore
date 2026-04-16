@@ -1,0 +1,14 @@
+﻿[
+    {
+        "namn": "Alice",
+        "gissningar": 5
+    },
+    {
+        "namn": "Bob",
+        "gissningar": 8
+    },
+    {
+        "namn": "Charlie",
+        "gissningar": 3
+    }
+]
