@@ -1,4 +1,4 @@
-﻿[
+[
     {
         "namn": "Alice",
         "gissningar": 5
@@ -10,5 +10,13 @@
     {
         "namn": "Charlie",
         "gissningar": 3
+    },
+    {
+        "namn": "kelvin",
+        "gissningar": 5
+    },
+    {
+        "namn": "Celine",
+        "gissningar": 10
     }
 ]

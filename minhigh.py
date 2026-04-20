@@ -12,13 +12,6 @@ def ladda_highscore(filnamn="highscore.json"):
 
 
 def spara_highscore(highscore_lista, filnamn="highscore.json"):
-    """
-    Sparar highscore-listan till en JSON-fil.
-    
-    Parametrar:
-        highscore_lista (list): Listan som ska sparas
-        filnamn (str): Namnet på filen att skriva till
-    """
     with open(filnamn, 'w', encoding='utf-8') as f:
         json.dump(highscore_lista, f, indent=4, ensure_ascii=False)
 
